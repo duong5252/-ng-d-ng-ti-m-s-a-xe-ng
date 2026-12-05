@@ -2,7 +2,7 @@ name: Build Android APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, chinh ]
   workflow_dispatch:
 
 jobs:
@@ -11,6 +11,15 @@ jobs:
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
+
+      - name: Unzip project
+        run: |
+          for z in *.zip; do
+            [ -f "$z" ] && unzip -o "$z"
+          done
+          if [ -d "tiem-xe-app" ]; then
+            cp -r tiem-xe-app/* .
+          fi
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -40,4 +49,5 @@ jobs:
         with:
           name: tiem-xe-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          
           
